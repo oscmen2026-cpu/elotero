@@ -1253,7 +1253,7 @@ export const Gallinero: React.FC<GallineroProps> = (props) => {
   return (
     <TiempoCtx.Provider value={ctx}>
       <Escena />
-      {props.voz && p.map((x) => (
+      {props.voz && p.filter((x) => props.duraciones?.[x.id]).map((x) => (
         <Sequence key={x.id} from={x.o + 4} durationInFrames={x.d - 4}>
           <Audio src={staticFile(`voz/${x.id}.mp3`)} />
         </Sequence>
