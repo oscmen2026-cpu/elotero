@@ -1,0 +1,71 @@
+{
+ "video": "Gallinero",
+ "titulo": "¿Esto ya es un gallinero?",
+ "nota": "Las palabras entre *asteriscos* salen resaltadas en los subtítulos.",
+ "escenas": [
+  {
+   "id": "hook",
+   "texto": "tienes gallinas y les pones una *caja* encima ¿esto ya es un *gallinero*?"
+  },
+  {
+   "id": "night",
+   "texto": "pero en la noche llega el *tlacuache* y adiós *gallinas*"
+  },
+  {
+   "id": "box",
+   "texto": "entonces armas una *casita* de madera bien *cerrada*"
+  },
+  {
+   "id": "stink",
+   "texto": "pero la caca suelta *amoniaco* y sin aire se *enferman*"
+  },
+  {
+   "id": "vents",
+   "texto": "le cortas *ventilas* arriba para que salga el aire *malo*"
+  },
+  {
+   "id": "hex",
+   "texto": "les haces un patio con *malla* de gallinero pero esa malla es para que no *salgan* no para que no entren"
+  },
+  {
+   "id": "weld",
+   "texto": "rebobina usas malla de alambre *soldado* mucho más *gruesa*"
+  },
+  {
+   "id": "dig",
+   "texto": "pero escarba por *abajo* entonces entierras la malla unos *30* centímetros"
+  },
+  {
+   "id": "mud",
+   "texto": "cuando llueve el piso se vuelve *lodo* le echas *viruta* o paja"
+  },
+  {
+   "id": "perch",
+   "texto": "las gallinas duermen en *alto* ponles palos de *20* centímetros por gallina"
+  },
+  {
+   "id": "nest",
+   "texto": "si no ponen *huevos* por todos lados un *nidal* oscuro por cada cuatro"
+  },
+  {
+   "id": "blue",
+   "texto": "lo que nadie ve con menos de *14* horas de luz ponen *menos* huevo"
+  },
+  {
+   "id": "party",
+   "texto": "*felicidades* ya tienes un *gallinero*"
+  },
+  {
+   "id": "recap",
+   "texto": "ventilas malla *soldada* y enterrada perchas *nidales* y viruta"
+  },
+  {
+   "id": "final",
+   "texto": "¿esto es un *gallinero* o un *buffet* para el tlacuache?"
+  },
+  {
+   "id": "cta",
+   "texto": "dime en los *comentarios* cuántas *tienes*"
+  }
+ ]
+}
