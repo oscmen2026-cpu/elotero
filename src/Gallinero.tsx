@@ -9,16 +9,20 @@ import {
   interpolateColors,
   spring,
   staticFile,
-  useCurrentFrame,
+  useCurrentFrame as useRawFrame,
   useVideoConfig,
 } from "remotion";
+
+/* Velocidad global: 0.75 = 25% más lento */
+const SPEED = 0.75;
+const useCurrentFrame = () => useRawFrame() * SPEED;
 
 /* =========================================================
    ¿ESTO YA ES UN GALLINERO?  v2 — 1080x1920 · 30 fps · 80 s
    Todo se arma por partes, con acciones y cámara en movimiento
    ========================================================= */
 
-export const TOTAL_FRAMES = 2400;
+export const TOTAL_FRAMES = Math.round(2400 / SPEED);
 const TITLE = "Anton, Impact, sans-serif";
 const BODY = "Montserrat, Arial, sans-serif";
 const INK = "#1A1A22";
@@ -1247,7 +1251,7 @@ export const Gallinero: React.FC = () => {
         <Portrait />
       </AbsoluteFill>
       <Rewind />
-      <Sequence from={S.blue.s} durationInFrames={S.blue.e - S.blue.s}>
+      <Sequence from={Math.round(S.blue.s / SPEED)} durationInFrames={Math.round((S.blue.e - S.blue.s) / SPEED)}>
         <Blueprint />
       </Sequence>
       <FinalButtons />
