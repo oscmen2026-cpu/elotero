@@ -34,7 +34,7 @@ jobs:
         with:
           node-version: 20
       - run: npm i
-      - run: pip install edge-tts
+      - run: pip install edge-tts mutagen
       - name: Hacer la voz
         env:
           VIDEO: ${{ inputs.video }}
