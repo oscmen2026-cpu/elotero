@@ -1,0 +1,63 @@
+{
+ "video": "TierraMaceta",
+ "titulo": "¿Tierra de jardín en maceta?",
+ "nota": "Las palabras entre *asteriscos* salen resaltadas en los subtítulos.",
+ "escenas": [
+  {
+   "id": "hook",
+   "texto": "¿Agarraste tierra del *patio* para tu maceta... y ya te sientes *botánico*?"
+  },
+  {
+   "id": "cement",
+   "texto": "¡Error! Al primer riego esa tierra se *compacta*... ¡y queda dura como *cemento*!"
+  },
+  {
+   "id": "miners",
+   "texto": "Pobres raíces: intentan crecer con *casco* y pico... pero ni *respirar* pueden."
+  },
+  {
+   "id": "drown",
+   "texto": "Y luego le echas *agua*... como no drena, se hace un *pantano* y se pudren."
+  },
+  {
+   "id": "bugs",
+   "texto": "¡Pero aguas! Además metiste *plagas*, hongos y hasta *lombrices* de contrabando."
+  },
+  {
+   "id": "rewind",
+   "texto": "¡Rebobina! En maceta no usas tierra... usas *sustrato*."
+  },
+  {
+   "id": "base",
+   "texto": "Primero: una base *ligera*, como fibra de *coco* o tierra preparada."
+  },
+  {
+   "id": "drain",
+   "texto": "Segundo: algo que dé *aire*, como *perlita* o tezontle molido."
+  },
+  {
+   "id": "food",
+   "texto": "Y tercero: *comida* de verdad... ponle humus de *lombriz*."
+  },
+  {
+   "id": "holes",
+   "texto": "Y ojo, lo que nadie checa: ¡que la maceta tenga *hoyos* abajo!"
+  },
+  {
+   "id": "party",
+   "texto": "¡*Felicidades*! Ahora el agua *drena* y tus raíces respiran felices."
+  },
+  {
+   "id": "recap",
+   "texto": "Base *ligera*, perlita o *tezontle*, humus y buen *drenaje*."
+  },
+  {
+   "id": "final",
+   "texto": "Y tú... ¿tienes una *maceta*, o un bloque de *concreto*?"
+  },
+  {
+   "id": "cta",
+   "texto": "¡Dime en los *comentarios* cuántas plantas se te han *muerto* así!"
+  }
+ ]
+}
