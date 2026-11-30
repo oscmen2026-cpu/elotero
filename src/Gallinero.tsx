@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import {
   AbsoluteFill,
+  Audio,
   Easing,
   Sequence,
   continueRender,
@@ -13,16 +14,18 @@ import {
   useVideoConfig,
 } from "remotion";
 
-/* Velocidad global: 0.75 = 25% más lento */
-const SPEED = 0.75;
-const useCurrentFrame = () => useRawFrame() * SPEED;
+/* Tiempo elástico: cada escena puede durar más (para que quepa la voz) */
+export type GallineroProps = { guion?: Record<string, string>; duraciones?: Record<string, number>; voz?: boolean };
+type Ctx = { warp: (f: number) => number; cap: (id: string, def: string) => string };
+const TiempoCtx = createContext<Ctx>({ warp: (f) => f, cap: (_id, d) => d });
+const useCurrentFrame = () => useContext(TiempoCtx).warp(useRawFrame());
 
 /* =========================================================
    ¿ESTO YA ES UN GALLINERO?  v2 — 1080x1920 · 30 fps · 80 s
    Todo se arma por partes, con acciones y cámara en movimiento
    ========================================================= */
 
-export const TOTAL_FRAMES = Math.round(2400 / SPEED);
+export const TOTAL_FRAMES = 2400;
 const TITLE = "Anton, Impact, sans-serif";
 const BODY = "Montserrat, Arial, sans-serif";
 const INK = "#1A1A22";
@@ -77,6 +80,19 @@ const SC: Sc[] = [
 ];
 const S = Object.fromEntries(SC.map((x) => [x.id, x])) as Record<string, Sc>;
 const at = (f: number) => SC.find((x) => f >= x.s && f < x.e) || SC[SC.length - 1];
+export const plan = (dur?: Record<string, number>) => {
+  let o = 0;
+  return SC.map((sc) => {
+    const d = Math.max(sc.e - sc.s, Math.round(Number(dur?.[sc.id]) || 0));
+    const r = { id: sc.id, o, d, s: sc.s, e: sc.e };
+    o += d;
+    return r;
+  });
+};
+export const totalFrames = (dur?: Record<string, number>) => {
+  const p = plan(dur);
+  return p[p.length - 1].o + p[p.length - 1].d;
+};
 
 /* ---------------- WORLD ---------------- */
 const P = { wood: "#D9954E", woodDark: "#A8652B", roof: "#E0533A", dirt: "#9A5B2E", dirtDark: "#7A4320", dirtTop: "#5E3417" };
@@ -986,7 +1002,7 @@ const Portrait: React.FC = () => {
    BLUEPRINT  ("lo que nadie ve")
    ========================================================= */
 const Blueprint: React.FC = () => {
-  const l = useCurrentFrame();
+  const l = useCurrentFrame() - S.blue.s;
   const W = "#EAF2FF";
   const grid: React.ReactNode[] = [];
   for (let i = 0; i < 28; i++) grid.push(<line key={`v${i}`} x1={i * 40} y1={0} x2={i * 40} y2={1920} stroke="#5D8FE0" strokeWidth={1.5} opacity={0.5} />);
@@ -1148,7 +1164,7 @@ const Stickers: React.FC = () => {
 const Captions: React.FC = () => {
   const f = useCurrentFrame();
   const sc = at(f);
-  const words = sc.cap.split(" ");
+  const words = useContext(TiempoCtx).cap(sc.id, sc.cap).trim().split(/\s+/);
   const per = (sc.e - sc.s) / words.length;
   const wi = Math.min(words.length - 1, Math.floor((f - sc.s) / per));
   const g0 = wi - (wi % 2);
@@ -1224,8 +1240,29 @@ const camAt = (f: number) => {
 /* =========================================================
    MAIN
    ========================================================= */
-export const Gallinero: React.FC = () => {
+export const Gallinero: React.FC<GallineroProps> = (props) => {
   useFonts();
+  const p = plan(props.duraciones);
+  const ctx: Ctx = {
+    warp: (F) => {
+      const g = p.find((x) => F < x.o + x.d) || p[p.length - 1];
+      return g.s + ((F - g.o) * (g.e - g.s)) / g.d;
+    },
+    cap: (id, d) => (props.guion && props.guion[id] ? props.guion[id] : d),
+  };
+  return (
+    <TiempoCtx.Provider value={ctx}>
+      <Escena />
+      {props.voz && p.map((x) => (
+        <Sequence key={x.id} from={x.o + 4} durationInFrames={x.d - 4}>
+          <Audio src={staticFile(`voz/${x.id}.mp3`)} />
+        </Sequence>
+      ))}
+    </TiempoCtx.Provider>
+  );
+};
+
+const Escena: React.FC = () => {
   const f = useCurrentFrame();
   const sc = at(f);
   const l = f - sc.s;
@@ -1251,9 +1288,7 @@ export const Gallinero: React.FC = () => {
         <Portrait />
       </AbsoluteFill>
       <Rewind />
-      <Sequence from={Math.round(S.blue.s / SPEED)} durationInFrames={Math.round((S.blue.e - S.blue.s) / SPEED)}>
-        <Blueprint />
-      </Sequence>
+      {sc.id === "blue" && <Blueprint />}
       <FinalButtons />
       <Stickers />
       <Captions />
