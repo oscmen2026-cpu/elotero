@@ -1,0 +1,52 @@
+name: Video con voz
+run-name: "Video con voz ${{ inputs.video }} ${{ inputs.pedido }}"
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Video (ej. Gallinero)"
+        required: true
+        default: "Gallinero"
+      voz:
+        description: "Voz (ej. es-MX-JorgeNeural)"
+        required: false
+        default: "es-MX-JorgeNeural"
+      ritmo:
+        description: "Velocidad de la voz (ej. +0%, +10%, -10%)"
+        required: false
+        default: "+0%"
+      guion:
+        description: "Guion cambiado (opcional)"
+        required: false
+        default: ""
+      pedido:
+        description: "Código del pedido (lo pone el Estudio)"
+        required: false
+        default: ""
+jobs:
+  render:
+    name: Fabricar video con voz
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i
+      - run: pip install edge-tts
+      - name: Hacer la voz
+        env:
+          VIDEO: ${{ inputs.video }}
+          VOZ: ${{ inputs.voz }}
+          RITMO: ${{ inputs.ritmo }}
+          GUION: ${{ inputs.guion }}
+        run: python scripts/voz.py
+      - name: Fabricar el video
+        env:
+          VIDEO: ${{ inputs.video }}
+        run: npx remotion render src/index.ts "$VIDEO" out/video.mp4 --props=props.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: out/video.mp4
