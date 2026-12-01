@@ -221,9 +221,12 @@ const Subtitulos: React.FC<{ texto: string; l: number; d: number; acento: string
 };
 
 /* ---------- una escena ---------- */
+// Cada tema arranca con colores distintos (sale del título), así dos historias no se ven iguales.
+const semilla = (t: string) => t.split("").reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 0);
+
 const EscenaVista: React.FC<{ e: Escena; i: number; d: number; n: number; titulo: string }> = ({ e, i, d, n, titulo }) => {
   const l = useCurrentFrame();
-  const pal = PALETAS[i % PALETAS.length];
+  const pal = PALETAS[(i + semilla(titulo)) % PALETAS.length];
   const ks = claves(e.texto);
   const letrero = (i === 0 && titulo ? titulo : ks.slice(0, 2).join(" ") || palabras(e.texto.replace(/\*/g, "")).slice(0, 3).join(" ")).toUpperCase();
   const whip = interpolate(l, [0, 8], [1, 0], CL);
