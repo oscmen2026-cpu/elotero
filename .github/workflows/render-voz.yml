@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       video:
-        description: "Video (ej. Gallinero)"
+        description: "Video o tema (Gallinero, TierraMaceta o cualquier tema nuevo, ej. ElJokerParte1)"
         required: true
         default: "Gallinero"
       voz:
@@ -43,9 +43,7 @@ jobs:
           GUION: ${{ inputs.guion }}
         run: python scripts/voz.py
       - name: Fabricar el video
-        env:
-          VIDEO: ${{ inputs.video }}
-        run: npx remotion render src/index.ts "$VIDEO" out/video.mp4 --props=props.json
+        run: npx remotion render src/index.ts "$(cat composicion.txt)" out/video.mp4 --props=props.json
       - uses: actions/upload-artifact@v4
         with:
           name: video
