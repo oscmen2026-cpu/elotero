@@ -54,7 +54,17 @@ ruta_guion = f"guiones/{video.lower()}.json"
 root = open("src/Root.tsx", encoding="utf-8").read()
 registrada = re.search(r'id="%s"' % re.escape(video), root) is not None
 
-if os.path.exists(ruta_guion):
+# Si piden una composición fija (ej. TierraMaceta) pero el guion del pedido trae escenas
+# que no son las suyas (otro tema), se usa la automática "Narrado" para no perder el guion nuevo.
+if os.path.exists(ruta_guion) and pedido:
+    ids_base = {e["id"] for e in json.load(open(ruta_guion, encoding="utf-8"))["escenas"]}
+    ids_pedido = {str(e.get("id")) for e in pedido}
+    if not (ids_pedido & ids_base) or (ids_pedido - ids_base):
+        print(f"El guion del pedido no es de {video}: se usa la composición automática Narrado.")
+        ruta_guion = ""
+        registrada = False
+
+if ruta_guion and os.path.exists(ruta_guion):
     composicion = video
     base = json.load(open(ruta_guion, encoding="utf-8"))
     escenas = [{"id": e["id"], "texto": e["texto"]} for e in base["escenas"]]
