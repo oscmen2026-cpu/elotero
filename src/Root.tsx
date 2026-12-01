@@ -8,6 +8,7 @@ import {
   totalFrames as tierraTotalFrames,
   TierraMacetaProps,
 } from "./TierraMaceta";
+import { Narrado, NarradoProps, totalNarrado } from "./Narrado";
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -31,6 +32,16 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{} as TierraMacetaProps}
       calculateMetadata={({ props }) => ({ durationInFrames: tierraTotalFrames((props as TierraMacetaProps).duraciones) })}
+    />
+    <Composition
+      id="Narrado"
+      component={Narrado}
+      durationInFrames={300}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{} as NarradoProps}
+      calculateMetadata={({ props }) => ({ durationInFrames: totalNarrado(props as NarradoProps) })}
     />
   </>
 );
